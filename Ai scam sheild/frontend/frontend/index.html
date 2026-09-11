@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield — AI Voice Scam &amp; Phishing Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      ScamShield
+    </div>
+    <p class="tagline">AI-powered protection against voice scams &amp; phishing attacks</p>
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      System Online
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ── STATS BAR ── -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number">2.4M+</div>
+        <div class="stat-label">Links Scanned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98.7%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">14K</div>
+        <div class="stat-label">Scams Caught</div>
+      </div>
+    </div>
+
+    <!-- ── TABS ── -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="link-tab">🔗 Link Checker</button>
+      <button class="tab-btn" data-tab="voice-tab">🎙️ Voice Checker</button>
+    </div>
+
+    <!-- ── LINK CHECKER ── -->
+    <section id="link-tab" class="tab-content active">
+      <h2>Check a suspicious link</h2>
+      <p class="hint">Paste a URL you received via SMS, WhatsApp, or email — we'll scan it instantly.</p>
+      <form id="link-form">
+        <div class="input-wrapper">
+          <span class="input-icon">🔗</span>
+          <input type="url" id="url-input" placeholder="https://suspicious-site.com/verify-account" required>
+        </div>
+        <button type="submit" class="primary-btn">🔍 Scan Link Now</button>
+      </form>
+    </section>
+
+    <!-- ── VOICE CHECKER ── -->
+    <section id="voice-tab" class="tab-content">
+      <h2>Check a suspicious call recording</h2>
+      <p class="hint">Upload an audio clip (MP3 / WAV) of a call you're unsure about. Our AI will analyze it.</p>
+      <form id="voice-form">
+        <div class="file-upload-area" id="upload-area">
+          <input type="file" id="audio-input" accept="audio/*" required>
+          <div class="upload-icon">🎧</div>
+          <div class="upload-text">
+            <strong>Click to upload</strong> or drag &amp; drop
+          </div>
+          <div class="upload-text" style="margin-top:4px">MP3, WAV, M4A supported</div>
+          <div class="file-name" id="file-name-display"></div>
+        </div>
+        <button type="submit" class="primary-btn">🎙️ Analyze Call</button>
+      </form>
+    </section>
+
+    <!-- ── LOADING ── -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <div class="spinner-inner"></div>
+      </div>
+      <p>Analyzing</p>
+      <div class="scanning-text" id="scanning-text">Initializing scan...</div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <section id="results" class="results hidden">
+      <h2>Scan Results</h2>
+
+      <div id="risk-meter" class="risk-meter">
+        <div class="risk-score-circle" id="risk-score-circle">
+          <span id="risk-score-value">--</span>
+        </div>
+        <div class="risk-label" id="risk-label">Awaiting scan</div>
+        <div class="risk-bar-wrap">
+          <div class="risk-bar-fill" id="risk-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="reasons-box">
+        <h3>Findings</h3>
+        <ul id="reasons-list"></ul>
+      </div>
+
+      <div id="transcript-box" class="transcript-box hidden">
+        <h3>Transcript</h3>
+        <p id="transcript-text"></p>
+      </div>
+
+      <button id="scan-again-btn" class="secondary-btn">↩ Scan Another</button>
+    </section>
+
+    <!-- ── ERROR ── -->
+    <div id="error-box" class="error-box hidden"></div>
+
+  </main>
+
+  <footer>
+    Built for <span>DEVERT-A-THON</span> · DVPS03
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
